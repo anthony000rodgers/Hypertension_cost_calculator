@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypertension Treatment Cost Calculator — Australia 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --border: #d8d3c8;
+    --border2: #c4bdb0;
+    --text: #1a1714;
+    --text2: #6b6358;
+    --text3: #9c9082;
+    --accent: #1a4a8a;
+    --accent-light: #e8eef8;
+    --accent-mid: #3d6eb5;
+    --warm: #b84a1a;
+    --warm-light: #fdf0ea;
+    --green: #2d6e4e;
+    --green-light: #e8f4ee;
+    --amber: #8a5e10;
+    --amber-light: #fdf4e0;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --shadow: 0 1px 3px rgba(26,23,20,0.08), 0 4px 16px rgba(26,23,20,0.04);
+    --shadow-lg: 0 2px 8px rgba(26,23,20,0.1), 0 8px 32px rgba(26,23,20,0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Header */
+  .header {
+    background: var(--accent);
+    color: white;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: white;
+  }
+  .header-title span { font-style: italic; color: #a8c4e8; }
+  .header-meta {
+    font-size: 11px;
+    color: #a8c4e8;
+    font-family: 'DM Mono', monospace;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* Layout */
+  .app {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  /* Panel */
+  .panel {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: visible;
+  }
+  .panel-header {
+    padding: 1rem 1.25rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .panel-header .icon {
+    width: 22px; height: 22px;
+    background: var(--accent-light);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .panel-body { padding: 1rem 1.25rem; }
+
+  /* Section labels */
+  .sec-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 6px;
+    margin-top: 1rem;
+  }
+  .sec-label:first-child { margin-top: 0; }
+
+  /* Toggle buttons */
+  .toggle-row { display: flex; gap: 5px; flex-wrap: wrap; }
+  .tog {
+    padding: 5px 12px;
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text2);
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .tog:hover { border-color: var(--accent-mid); color: var(--accent); }
+  .tog.on { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* Search */
+  .search-wrap { position: relative; margin-top: 0.5rem; }
+  .search-input {
+    width: 100%;
+    padding: 9px 36px 9px 12px;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search-input:focus {
+    border-color: var(--accent-mid);
+    box-shadow: 0 0 0 3px rgba(61,110,181,0.12);
+  }
+  .search-input::placeholder { color: var(--text3); }
+  .clear-btn {
+    position: absolute; right: 10px; top: 50%;
+    transform: translateY(-50%);
+    background: none; border: none; cursor: pointer;
+    color: var(--text3); font-size: 18px; line-height: 1; padding: 0;
+  }
+  .clear-btn:hover { color: var(--text); }
+
+  /* Dropdown */
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0; right: 0;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    z-index: 1000;
+    max-height: 260px;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    display: none;
+  }
+  .dropdown.open { display: block; }
+  .dd-item {
+    padding: 9px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+  .dd-item:last-child { border-bottom: none; }
+  .dd-item:hover, .dd-item.active { background: var(--accent-light); }
+  .dd-drug { font-weight: 500; font-size: 13px; color: var(--text); }
+  .dd-detail { font-size: 11px; color: var(--text2); margin-top: 1px; font-family: 'DM Mono', monospace; }
+  .dd-price { font-size: 11px; color: var(--accent); font-weight: 500; font-family: 'DM Mono', monospace; }
+
+  /* Selected meds */
+  .med-list { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 5px; }
+  .empty-msg {
+    padding: 12px;
+    text-align: center;
+    color: var(--text3);
+    font-size: 12px;
+    font-style: italic;
+    background: var(--surface2);
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+  }
+  .med-pill {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: var(--accent-light);
+    border: 1px solid rgba(61,110,181,0.2);
+    border-radius: var(--radius);
+    padding: 7px 9px;
+    animation: fadeIn 0.15s ease;
+  }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:translateY(0); } }
+  .pill-info { flex: 1; min-width: 0; }
+  .pill-name { font-weight: 500; font-size: 12px; color: var(--accent); }
+  .pill-form { font-size: 11px; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pill-aemp { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--accent-mid); font-weight: 500; white-space: nowrap; }
+  .remove-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text3); font-size: 16px; line-height: 1; padding: 0 1px;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .remove-btn:hover { color: var(--warm); }
+
+  /* Parameters */
+  .param-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 0.25rem; }
+  .param-item label { display: block; font-size: 11px; color: var(--text2); margin-bottom: 3px; }
+  .param-item input, .param-item select {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+  }
+  .param-item input:focus, .param-item select:focus {
+    border-color: var(--accent-mid);
+    box-shadow: 0 0 0 3px rgba(61,110,181,0.1);
+  }
+  .disp-note {
+    font-size: 11px;
+    color: var(--text2);
+    background: var(--amber-light);
+    border: 1px solid rgba(138,94,16,0.2);
+    border-radius: var(--radius);
+    padding: 6px 10px;
+    margin-top: 6px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Results panel */
+  .results-panel { position: sticky; top: 1.5rem; }
+
+  /* Metric cards */
+  .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 1rem; }
+  .met {
+    background: var(--surface2);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+  }
+  .met.highlight { background: var(--accent); border-color: var(--accent); }
+  .met-label { font-size: 10px; color: var(--text3); letter-spacing: 0.04em; text-transform: uppercase; }
+  .met.highlight .met-label { color: rgba(255,255,255,0.65); }
+  .met-value { font-size: 22px; font-weight: 300; margin: 2px 0; font-family: 'DM Serif Display', serif; color: var(--text); }
+  .met.highlight .met-value { color: white; }
+  .met-sub { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; }
+  .met.highlight .met-sub { color: rgba(255,255,255,0.6); }
+
+  /* Payer bar */
+  .payer-section { margin-bottom: 1rem; }
+  .payer-bar {
+    display: flex; height: 14px;
+    border-radius: 7px; overflow: hidden; gap: 2px;
+    background: var(--surface2);
+    margin: 6px 0;
+  }
+  .bar-seg { height: 100%; border-radius: 0; transition: width 0.4s ease; }
+  .payer-legend {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    font-size: 11px; color: var(--text2);
+    font-family: 'DM Mono', monospace;
+  }
+  .leg-dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 4px; }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  thead th {
+    text-align: left;
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 8px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--surface2); }
+  .total-row td {
+    font-weight: 500;
+    background: var(--accent-light) !important;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+  }
+  .note-cell { color: var(--text3); font-family: 'DM Mono', monospace; font-size: 11px; }
+  .money { font-family: 'DM Mono', monospace; }
+
+  /* Flag */
+  .flag {
+    background: var(--amber-light);
+    border: 1px solid rgba(138,94,16,0.25);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    font-size: 11px;
+    color: var(--amber);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+  .flag a { color: var(--accent); }
+
+  /* Caveat */
+  .caveat {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    font-size: 11px;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-top: 1rem;
+  }
+  .caveat strong { color: var(--text); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 11px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    border-top: 1px solid var(--border);
+    margin-top: 1rem;
+    background: var(--surface);
+  }
+
+  /* Responsive */
+  @media (max-width: 800px) {
+    .app { grid-template-columns: 1fr; padding: 1rem; }
+    .results-panel { position: static; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-title">Hypertension Treatment<br><span>Cost Calculator</span></div>
+  </div>
+  <div class="header-meta">
+    Australia · PBS Schedule<br>
+    Effective 1 April 2026<br>
+    Source: ex-manufacturer-prices-non-efc-2026-04-01
+  </div>
+</div>
+
+<div class="app">
+
+  <!-- LEFT: Controls -->
+  <div>
+    <div class="panel" style="margin-bottom:1rem;">
+      <div class="panel-header"><div class="icon">⚕</div>Patient &amp; dispensing settings</div>
+      <div class="panel-body">
+
+        <div class="sec-label">Patient type</div>
+        <div class="toggle-row">
+          <button class="tog on" onclick="setPT('general',this)">General — $30.00 co-pay</button>
+          <button class="tog" onclick="setPT('concession',this)">Concession — $7.30 co-pay</button>
+        </div>
+
+        <div class="sec-label" style="margin-top:1rem;">Dispensing interval</div>
+        <div class="toggle-row">
+          <button class="tog" onclick="setDI(30,this)">30-day (current)</button>
+          <button class="tog on" onclick="setDI(60,this)">60-day (current)</button>
+          <button class="tog" onclick="setDI(90,this)">90-day (scenario)</button>
+          <button class="tog" onclick="setDI(180,this)">180-day (scenario)</button>
+        </div>
+        <div class="disp-note" id="disp-note"></div>
+
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:1rem; overflow:visible; position:relative; z-index:10;">
+      <div class="panel-header"><div class="icon">💊</div>Select medicines</div>
+      <div class="panel-body" style="overflow:visible;">
+
+        <div class="sec-label">Search by drug name, brand, or ingredient</div>
+        <div class="search-wrap" style="position:relative;">
+          <input type="text" class="search-input" id="drug-search"
+            placeholder="e.g. perindopril, Coveram, amlodipine, candesartan…"
+            autocomplete="off"
+            oninput="onSearch(this.value)"
+            onkeydown="onKey(event)"
+            onfocus="onSearch(this.value)">
+          <button class="clear-btn" onclick="clearSearch()" tabindex="-1">×</button>
+          <div class="dropdown" id="dropdown"></div>
+        </div>
+
+        <div class="med-list" id="med-list">
+          <div class="empty-msg">No medicines added yet — search above to add one</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:1rem;">
+      <div class="panel-header"><div class="icon">&#127973;</div>PBS Safety Net</div>
+      <div class="panel-body">
+        <div class="sec-label" style="margin-bottom:8px;">Safety net kicks in after this number of dispenses</div>
+
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <span style="font-size:12px;font-weight:500;color:var(--text);min-width:90px;">General</span>
+          <span style="font-size:11px;color:var(--text3);white-space:nowrap;">0</span>
+          <input type="range" id="sn-general" min="0" max="11" step="1" value="11"
+            style="flex:1;" oninput="updateSN()">
+          <span style="font-size:11px;color:var(--text3);white-space:nowrap;">Not reached</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--accent);min-width:80px;text-align:right;" id="sn-general-val">Not reached</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <span style="font-size:12px;font-weight:500;color:var(--text);min-width:90px;">Concession</span>
+          <span style="font-size:11px;color:var(--text3);white-space:nowrap;">0</span>
+          <input type="range" id="sn-concession" min="0" max="11" step="1" value="2"
+            style="flex:1;" oninput="updateSN()">
+          <span style="font-size:11px;color:var(--text3);white-space:nowrap;">Not reached</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--accent);min-width:80px;text-align:right;" id="sn-concession-val">After 2</span>
+        </div>
+
+        <div class="disp-note" id="sn-note" style="margin-top:4px;"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:1rem;">
+      <div class="panel-header"><div class="icon">&#127973;</div>Clinical contacts per year</div>
+      <div class="panel-body">
+        <div class="sec-label">GP consultation co-payment per visit</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+          <span style="font-size:11px;color:var(--text2);white-space:nowrap;">$0</span>
+          <input type="range" id="gp-copay" min="0" max="120" step="1" value="0" style="flex:1;" oninput="updateGpCopay()">
+          <span style="font-size:11px;color:var(--text2);white-space:nowrap;">$120</span>
+          <span style="font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:var(--accent);min-width:60px;text-align:right;" id="gp-copay-val">$0 / visit</span>
+        </div>
+        <div class="disp-note" id="gp-copay-note" style="margin-bottom:10px;">Set to $0 for fully bulk-billed. Slide to model a patient gap payment (e.g. $40–$80 typical non-bulk-billed visit).</div>
+        <div class="disp-note" id="visit-calc-note" style="margin-bottom:10px;"></div>
+        <div class="param-grid">
+          <div class="param-item">
+            <label>Pharmacy trips / year <span style="font-size:10px;color:var(--accent);">(auto)</span></label>
+            <input type="number" id="ph-v" value="6" min="0" max="52" style="background:var(--surface2);color:var(--accent);font-weight:500;" readonly>
+          </div>
+          <div class="param-item">
+            <label>GP visits / year <span style="font-size:10px;color:var(--accent);">(auto)</span></label>
+            <input type="number" id="gp-v" value="2" min="0" max="52" style="background:var(--surface2);color:var(--accent);font-weight:500;" readonly>
+          </div>
+          <div class="param-item">
+            <label>Dispenses per script <span style="font-size:10px;color:var(--text3);">(editable)</span></label>
+            <input type="number" id="dps" value="5" min="1" max="12" oninput="onDpsChange()">
+          </div>
+          <div class="param-item">
+            <label>Ambulatory BP monitoring / year</label>
+            <input type="number" id="abpm-v" value="0" min="0" max="6" oninput="recalc()">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><div class="icon">&#128665;</div>Travel &amp; indirect costs</div>
+      <div class="panel-body">
+        <div class="sec-label">Pharmacy travel</div>
+        <div class="param-grid">
+          <div class="param-item">
+            <label>Transport cost per pharmacy trip ($)</label>
+            <input type="number" id="travel-pharm" value="5" min="0" step="1" oninput="recalc()">
+          </div>
+          <div class="param-item">
+            <label>Time per pharmacy trip (hours)</label>
+            <input type="number" id="t-hrs-pharm" value="0.5" min="0" step="0.25" oninput="recalc()">
+          </div>
+        </div>
+        <div class="sec-label" style="margin-top:0.75rem;">GP travel</div>
+        <div class="param-grid">
+          <div class="param-item">
+            <label>Transport cost per GP visit ($)</label>
+            <input type="number" id="travel-gp" value="10" min="0" step="1" oninput="recalc()">
+          </div>
+          <div class="param-item">
+            <label>Time per GP visit (hours)</label>
+            <input type="number" id="t-hrs-gp" value="1.5" min="0" step="0.25" oninput="recalc()">
+          </div>
+        </div>
+        <div class="sec-label" style="margin-top:0.75rem;">Opportunity &amp; other costs</div>
+        <div class="param-grid">
+          <div class="param-item">
+            <label>Hourly wage / opportunity cost ($)</label>
+            <input type="number" id="wage" value="32" min="0" oninput="recalc()">
+          </div>
+          <div class="param-item">
+            <label>Home BP monitor, annualised ($)</label>
+            <input type="number" id="bpm" value="10" min="0" oninput="recalc()">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Results -->
+  <div class="results-panel">
+    <div class="panel">
+      <div class="panel-header"><div class="icon">$</div>Annual cost summary</div>
+      <div class="panel-body">
+
+        <div class="flag">
+          &#9888; Prices from PBS ex-manufacturer schedule effective 1 April 2026 (AEMP).
+          Dispensing fee $7.74/script &amp; admin/handling $4.28/script per 7CPA.
+          General co-pay $30.00; concession $7.30. Safety Net now modelled via toggle (see left panel).
+          Verify current co-payments, Safety Net thresholds, and dispensing fees at <a href="https://www.pbs.gov.au" target="_blank">pbs.gov.au</a>.
+        </div>
+
+        <div class="metrics" id="metrics">
+          <div class="met highlight"><div class="met-label">Total annual cost</div><div class="met-value">$0</div><div class="met-sub">all payers</div></div>
+          <div class="met"><div class="met-label">Government / PBS-MBS</div><div class="met-value">$0</div><div class="met-sub">0% of total</div></div>
+          <div class="met"><div class="met-label">Patient out-of-pocket</div><div class="met-value">$0</div><div class="met-sub">0% of total</div></div>
+          <div class="met"><div class="met-label">Dispenses / year</div><div class="met-value">0</div><div class="met-sub">0 med(s) × 0</div></div>
+        </div>
+
+        <div class="payer-section">
+          <div class="payer-bar" id="pbar">
+            <div class="bar-seg" style="width:50%;background:#1a4a8a;border-radius:7px 0 0 7px;"></div>
+            <div class="bar-seg" style="width:50%;background:#b84a1a;border-radius:0 7px 7px 0;"></div>
+          </div>
+          <div class="payer-legend" id="pleg">
+            <span><span class="leg-dot" style="background:#1a4a8a;"></span>Government/PBS-MBS</span>
+            <span><span class="leg-dot" style="background:#b84a1a;"></span>Patient out-of-pocket</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Total ($)</th>
+                <th>Govt/PBS ($)</th>
+                <th>Patient OOP ($)</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="tbody">
+              <tr><td colspan="5" style="text-align:center;color:var(--text3);padding:1.5rem;font-style:italic;">Add medicines to see cost breakdown</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="caveat">
+          <strong>Modelling notes:</strong>
+          (1) AEMP + 9.3% wholesale markup used as medicine cost per pack.
+          (2) GP consultation cost = MBS rebate (~$40.60) + patient gap payment set by slider. Set slider to $0 for fully bulk-billed.
+          (3) ABPM: MBS item 11607 ~$9.00/test.
+          (4) Safety Net toggle models post-threshold period only — does not calculate when threshold is reached mid-year.
+          (5) 90-day and 180-day dispensing are not universally available for all antihypertensives — treat as planning scenarios.
+          (6) For high-pack-count medicines (e.g. metoprolol 100-tablet packs), adjust dispenses-per-year to match actual pack turnover.
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Built for hypertension programme planning · PBS data: 1 April 2026 · The George Institute for Global Health
+</div>
+
+<script>
+const PBS=[
+{label:"Atenolol — Tablet 50 mg",drug:"Atenolol",form:"Tablet 50 mg",brand:"APX-Atenolol",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Perindopril — arginine 2.5 mg",drug:"Perindopril",form:"Tablet perindopril arginine 2.5 mg",brand:"APO-Perindopril Arginine",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Perindopril — erbumine 2 mg",drug:"Perindopril",form:"Tablet perindopril erbumine 2 mg",brand:"APO-Perindopril",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Ramipril — Tablet 1.25 mg",drug:"Ramipril",form:"Tablet 1.25 mg",brand:"RAMIPRIL-WGR",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Ramipril — Tablet 2.5 mg",drug:"Ramipril",form:"Tablet 2.5 mg",brand:"Tritace 2.5 mg",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Ramipril — Tablet 5 mg",drug:"Ramipril",form:"Tablet 5 mg",brand:"APO-Ramipril",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Ramipril — Capsule 1.25 mg",drug:"Ramipril",form:"Capsule 1.25 mg",brand:"Tryzan Caps 1.25",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Ramipril — Capsule 2.5 mg",drug:"Ramipril",form:"Capsule 2.5 mg",brand:"APO-Ramipril",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Ramipril — Capsule 5 mg",drug:"Ramipril",form:"Capsule 5 mg",brand:"APO-Ramipril",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Telmisartan — Tablet 40 mg",drug:"Telmisartan",form:"Tablet 40 mg",brand:"APO-Telmisartan / Micardis",aemp:2.50,dpmq:16.50,maxQty:28,maxRepeats:5,mpc:20.77},
+{label:"Metoprolol tartrate — Tablet 50 mg",drug:"Metoprolol",form:"Tablet metoprolol tartrate 50 mg",brand:"APO-Metoprolol / Betaloc",aemp:2.50,dpmq:16.50,maxQty:100,maxRepeats:5,mpc:20.77},
+{label:"Candesartan — Tablet 4 mg",drug:"Candesartan",form:"Tablet candesartan cilexetil 4 mg",brand:"APO-Candesartan / Atacand",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Candesartan — Tablet 8 mg",drug:"Candesartan",form:"Tablet candesartan cilexetil 8 mg",brand:"APO-Candesartan / Adesan",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Lercanidipine — Tablet 10 mg",drug:"Lercanidipine",form:"Tablet lercanidipine hydrochloride 10 mg",brand:"ARX-LERCANIDIPINE / Zanidip",aemp:2.50,dpmq:16.50,maxQty:28,maxRepeats:5,mpc:20.77},
+{label:"Irbesartan — Tablet 75 mg",drug:"Irbesartan",form:"Tablet 75 mg",brand:"APO-Irbesartan",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Irbesartan — Tablet 150 mg",drug:"Irbesartan",form:"Tablet 150 mg",brand:"IRBESARTAN-WGR / Avapro / Karvea",aemp:2.50,dpmq:19.22,maxQty:60,maxRepeats:5,mpc:23.49},
+{label:"Irbesartan + HCTZ — Tablet 150/12.5 mg",drug:"Irbesartan with hydrochlorothiazide",form:"Tablet 150 mg-12.5 mg",brand:"IRBESARTAN HCTZ-WGR / Avapro HCT / Karvezide",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Enalapril — Tablet 5 mg",drug:"Enalapril",form:"Tablet enalapril maleate 5 mg",brand:"APO-Enalapril / Renitec",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Amlodipine — Tablet 5 mg",drug:"Amlodipine",form:"Tablet 5 mg (as besilate)",brand:"AMLODIPINE-WGR / Norvasc / Nordip",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Amlodipine — Tablet 10 mg",drug:"Amlodipine",form:"Tablet 10 mg (as besilate)",brand:"AMLODIPINE-WGR / Norvasc / Nordip",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:20.77},
+{label:"Trandolapril — Capsule 500 mcg",drug:"Trandolapril",form:"Capsule 500 micrograms",brand:"Dolapril 0.5 / Gopten",aemp:2.50,dpmq:16.50,maxQty:28,maxRepeats:5,mpc:20.77},
+{label:"Perindopril with indapamide — 2.5/0.625 mg",drug:"Perindopril with indapamide",form:"Tablet perindopril arginine 2.5 mg / indapamide 0.625 mg",brand:"Coversyl Plus LD / PREXUM Combi LD",aemp:2.50,dpmq:16.50,maxQty:30,maxRepeats:5,mpc:28.63},
+{label:"Lisinopril — Tablet 5 mg",drug:"Lisinopril",form:"Tablet 5 mg",brand:"Lisinopril Sandoz / Zestril / Zinopril",aemp:2.51,dpmq:16.51,maxQty:30,maxRepeats:5,mpc:20.78},
+{label:"Telmisartan + HCTZ — Tablet 40/12.5 mg",drug:"Telmisartan with hydrochlorothiazide",form:"Tablet 40 mg-12.5 mg",brand:"Teltartan HCT / Micardis Plus / Mizart HCT",aemp:2.62,dpmq:19.46,maxQty:56,maxRepeats:5,mpc:23.73},
+{label:"Metoprolol tartrate — Tablet 100 mg",drug:"Metoprolol",form:"Tablet metoprolol tartrate 100 mg",brand:"METOPROLOL-WGR / Betaloc / Minax",aemp:2.76,dpmq:19.74,maxQty:120,maxRepeats:5,mpc:24.01},
+{label:"Telmisartan + amlodipine — Tablet 40/5 mg",drug:"Telmisartan with amlodipine",form:"Tablet 40 mg amlodipine 5 mg",brand:"ARX-Telmisartan/Amlodipine / Viatris",aemp:2.92,dpmq:20.08,maxQty:56,maxRepeats:5,mpc:24.35},
+{label:"Felodipine — Tablet 2.5 mg extended release",drug:"Felodipine",form:"Tablet 2.5 mg (extended release)",brand:"Felodur ER / Felodil XR / Plendil ER",aemp:3.11,dpmq:20.48,maxQty:60,maxRepeats:5,mpc:24.75},
+{label:"Perindopril — arginine 5 mg",drug:"Perindopril",form:"Tablet perindopril arginine 5 mg",brand:"APO-Perindopril Arginine / Coversyl 5 mg / PREXUM 5",aemp:3.16,dpmq:20.60,maxQty:60,maxRepeats:5,mpc:24.87},
+{label:"Perindopril — erbumine 4 mg",drug:"Perindopril",form:"Tablet perindopril erbumine 4 mg",brand:"APO-Perindopril / Idaprex 4 / PERISYL",aemp:3.16,dpmq:20.60,maxQty:60,maxRepeats:5,mpc:24.87},
+{label:"Enalapril — Tablet 10 mg",drug:"Enalapril",form:"Tablet enalapril maleate 10 mg",brand:"APO-Enalapril / Acetec / Renitec",aemp:3.37,dpmq:21.04,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Quinapril — Tablet 5 mg",drug:"Quinapril",form:"Tablet 5 mg (as hydrochloride)",brand:"ACQUIN",aemp:3.41,dpmq:17.61,maxQty:30,maxRepeats:5,mpc:21.88},
+{label:"Telmisartan + amlodipine — Tablet 40/10 mg",drug:"Telmisartan with amlodipine",form:"Tablet 40 mg amlodipine 10 mg",brand:"ARX-Telmisartan/Amlodipine / Viatris",aemp:3.50,dpmq:21.32,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Perindopril with indapamide — erbumine 4/1.25 mg",drug:"Perindopril with indapamide",form:"Tablet perindopril erbumine 4 mg / indapamide 1.25 mg",brand:"PERISYL COMBI / Idaprex Combi / APO-Perindopril/Indapamide",aemp:3.50,dpmq:17.55,maxQty:30,maxRepeats:5,mpc:21.82},
+{label:"Ramipril — Capsule 10 mg",drug:"Ramipril",form:"Capsule 10 mg",brand:"APO-Ramipril / Ramipril Sandoz / Tritace 10 mg",aemp:3.50,dpmq:21.32,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Lercanidipine — Tablet 20 mg",drug:"Lercanidipine",form:"Tablet lercanidipine hydrochloride 20 mg",brand:"Lercan / LERCANIDIPINE-WGR / Zanidip / Zircol",aemp:3.50,dpmq:21.32,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Lisinopril — Tablet 10 mg",drug:"Lisinopril",form:"Tablet 10 mg",brand:"Lisinopril Sandoz / Zestril / Zinopril",aemp:3.50,dpmq:21.32,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Ramipril — Tablet 10 mg",drug:"Ramipril",form:"Tablet 10 mg",brand:"APO-Ramipril / Tritace / Ramipril Viatris",aemp:3.50,dpmq:17.55,maxQty:30,maxRepeats:5,mpc:21.82},
+{label:"Irbesartan — Tablet 300 mg",drug:"Irbesartan",form:"Tablet 300 mg",brand:"Avapro / Karvea / APO-Irbesartan",aemp:3.50,dpmq:17.55,maxQty:30,maxRepeats:5,mpc:25.86},
+{label:"Perindopril + amlodipine — 5/5 mg (Coveram/Reaptan)",drug:"Perindopril with amlodipine",form:"Tablet perindopril arginine 5 mg / amlodipine 5 mg",brand:"Coveram 5/5 / Reaptan 5/5 / APO-Perindopril/Amlodipine",aemp:3.50,dpmq:17.55,maxQty:30,maxRepeats:5,mpc:21.82},
+{label:"Perindopril with indapamide — arginine 5/1.25 mg",drug:"Perindopril with indapamide",form:"Tablet perindopril arginine 5 mg / indapamide 1.25 mg",brand:"Coversyl Plus 5/1.25 / Prexum Combi",aemp:3.50,dpmq:17.55,maxQty:30,maxRepeats:5,mpc:28.96},
+{label:"Irbesartan + HCTZ — Tablet 300/12.5 mg",drug:"Irbesartan with hydrochlorothiazide",form:"Tablet 300 mg-12.5 mg",brand:"Avapro HCT / Karvezide / APO-Irbesartan HCTZ",aemp:3.60,dpmq:21.54,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Olmesartan + amlodipine — 20/5 mg (Sevikar)",drug:"Olmesartan with amlodipine",form:"Tablet olmesartan 20 mg / amlodipine 5 mg",brand:"Sevikar 20/5 / APO-OLMESARTAN/AMLODIPINE 20/5",aemp:3.62,dpmq:17.68,maxQty:30,maxRepeats:5,mpc:21.95},
+{label:"Enalapril — Tablet 20 mg",drug:"Enalapril",form:"Tablet enalapril maleate 20 mg",brand:"APO-Enalapril / Renitec 20 / Malean",aemp:3.65,dpmq:21.64,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Chlortalidone — Tablet 25 mg (Hygroton)",drug:"Chlortalidone",form:"Tablet 25 mg",brand:"Hygroton 25",aemp:3.66,dpmq:29.56,maxQty:200,maxRepeats:1,mpc:25.00},
+{label:"Trandolapril — Capsule 1 mg",drug:"Trandolapril",form:"Capsule 1 mg",brand:"Gopten / Tranalpha / Dolapril 1",aemp:3.69,dpmq:21.74,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Quinapril — Tablet 10 mg",drug:"Quinapril",form:"Tablet 10 mg (as hydrochloride)",brand:"APO-Quinapril",aemp:3.71,dpmq:17.91,maxQty:30,maxRepeats:5,mpc:22.18},
+{label:"Felodipine — Tablet 5 mg extended release",drug:"Felodipine",form:"Tablet 5 mg (extended release)",brand:"Felodur ER / Felodil XR / Plendil ER",aemp:3.75,dpmq:17.82,maxQty:30,maxRepeats:5,mpc:22.09},
+{label:"Lisinopril — Tablet 20 mg",drug:"Lisinopril",form:"Tablet 20 mg",brand:"Zestril / Zinopril / Lisinopril Sandoz",aemp:3.79,dpmq:21.96,maxQty:60,maxRepeats:5,mpc:34.66},
+{label:"Olmesartan — Tablet 20 mg (Olmetec)",drug:"Olmesartan",form:"Tablet olmesartan medoxomil 20 mg",brand:"Olmetec / Olsetan / APO-Olmesartan",aemp:3.83,dpmq:22.04,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Candesartan — Tablet 16 mg (Atacand)",drug:"Candesartan",form:"Tablet candesartan cilexetil 16 mg",brand:"Atacand / APO-Candesartan / Adesan",aemp:3.84,dpmq:17.92,maxQty:30,maxRepeats:5,mpc:35.66},
+{label:"Prazosin — Tablet 1 mg",drug:"Prazosin",form:"Tablet 1 mg (as hydrochloride)",brand:"Minipress / APO-Prazosin",aemp:3.84,dpmq:22.06,maxQty:200,maxRepeats:5,mpc:25.00},
+{label:"Irbesartan + HCTZ — Tablet 300/25 mg",drug:"Irbesartan with hydrochlorothiazide",form:"Tablet 300 mg-25 mg",brand:"Avapro HCT / Karvezide / Abisart HCTZ",aemp:3.92,dpmq:22.22,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Telmisartan — Tablet 80 mg",drug:"Telmisartan",form:"Tablet 80 mg",brand:"APO-Telmisartan / Micardis / Mizart",aemp:4.00,dpmq:22.40,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Telmisartan + HCTZ — Tablet 80/12.5 mg",drug:"Telmisartan with hydrochlorothiazide",form:"Tablet 80 mg-12.5 mg",brand:"Micardis Plus / Mizart HCT / Teltartan HCT",aemp:4.00,dpmq:18.09,maxQty:28,maxRepeats:5,mpc:22.36},
+{label:"Candesartan — Tablet 32 mg",drug:"Candesartan",form:"Tablet candesartan cilexetil 32 mg",brand:"CANDESAN / Adesan / APO-Candesartan",aemp:4.00,dpmq:22.40,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Olmesartan + HCTZ — Tablet 20/12.5 mg",drug:"Olmesartan with hydrochlorothiazide",form:"Tablet olmesartan 20 mg / hydrochlorothiazide 12.5 mg",brand:"Olmetec Plus / APO-Olmesartan/HCTZ",aemp:4.00,dpmq:22.40,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Candesartan + HCTZ — Tablet 32/12.5 mg",drug:"Candesartan with hydrochlorothiazide",form:"Tablet candesartan 32 mg / hydrochlorothiazide 12.5 mg",brand:"Adesan HCT / Atacand Plus / APO-Candesartan HCTZ",aemp:4.00,dpmq:18.09,maxQty:30,maxRepeats:5,mpc:22.36},
+{label:"Perindopril — arginine 10 mg",drug:"Perindopril",form:"Tablet perindopril arginine 10 mg",brand:"Coversyl 10 mg / PREXUM 10 / APO-Perindopril Arginine",aemp:4.00,dpmq:18.09,maxQty:30,maxRepeats:5,mpc:22.36},
+{label:"Candesartan + HCTZ — Tablet 16/12.5 mg (Atacand Plus)",drug:"Candesartan with hydrochlorothiazide",form:"Tablet candesartan 16 mg / hydrochlorothiazide 12.5 mg",brand:"Atacand Plus / Adesan HCT",aemp:4.00,dpmq:18.09,maxQty:30,maxRepeats:5,mpc:35.45},
+{label:"Perindopril — erbumine 8 mg",drug:"Perindopril",form:"Tablet perindopril erbumine 8 mg",brand:"APO-Perindopril / Idaprex 8 / PERISYL",aemp:4.00,dpmq:18.09,maxQty:30,maxRepeats:5,mpc:22.36},
+{label:"Moxonidine — Tablet 200 micrograms (Physiotens)",drug:"Moxonidine",form:"Tablet 200 micrograms",brand:"Physiotens / APO-Moxonidine / Moxotens",aemp:4.00,dpmq:22.40,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Indapamide — Tablet 2.5 mg",drug:"Indapamide",form:"Tablet indapamide hemihydrate 2.5 mg",brand:"Dapa-Tabs / Insig / Natrilix",aemp:4.00,dpmq:18.09,maxQty:90,maxRepeats:1,mpc:22.36},
+{label:"Perindopril + amlodipine — 5/10 mg",drug:"Perindopril with amlodipine",form:"Tablet perindopril arginine 5 mg / amlodipine 10 mg",brand:"Coveram 5/10 / Reaptan 5/10",aemp:4.13,dpmq:18.23,maxQty:30,maxRepeats:5,mpc:22.50},
+{label:"Fosinopril — Tablet 10 mg (Monace)",drug:"Fosinopril",form:"Tablet fosinopril sodium 10 mg",brand:"Monace 10 / APO-Fosinopril",aemp:4.18,dpmq:18.38,maxQty:30,maxRepeats:5,mpc:22.65},
+{label:"Enalapril + HCTZ — Tablet 20/6 mg (Renitec Plus)",drug:"Enalapril with hydrochlorothiazide",form:"Tablet enalapril maleate 20 mg / hydrochlorothiazide 6 mg",brand:"Renitec Plus / Enalapril/HCT Sandoz",aemp:4.21,dpmq:22.86,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Telmisartan + HCTZ — Tablet 80/25 mg",drug:"Telmisartan with hydrochlorothiazide",form:"Tablet 80 mg-25 mg",brand:"Micardis Plus 80/25 / Teltartan HCT / Mizart HCT",aemp:4.31,dpmq:23.06,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Trandolapril — Capsule 2 mg",drug:"Trandolapril",form:"Capsule 2 mg",brand:"Gopten / Tranalpha / Dolapril 2",aemp:4.45,dpmq:18.57,maxQty:28,maxRepeats:5,mpc:22.84},
+{label:"Candesartan + HCTZ — Tablet 32/25 mg",drug:"Candesartan with hydrochlorothiazide",form:"Tablet candesartan 32 mg / hydrochlorothiazide 25 mg",brand:"Adesan HCT 32/25 / Atacand Plus",aemp:4.50,dpmq:18.63,maxQty:30,maxRepeats:5,mpc:22.90},
+{label:"Valsartan — Tablet 40 mg (Diovan/Dilart)",drug:"Valsartan",form:"Tablet 40 mg",brand:"Diovan / Dilart",aemp:4.56,dpmq:18.76,maxQty:28,maxRepeats:0,mpc:23.03},
+{label:"Quinapril — Tablet 20 mg",drug:"Quinapril",form:"Tablet 20 mg (as hydrochloride)",brand:"APO-Quinapril",aemp:4.58,dpmq:18.78,maxQty:30,maxRepeats:5,mpc:23.05},
+{label:"Lercanidipine + enalapril — Tablet 10/10 mg (Zan-Extra)",drug:"Lercanidipine with enalapril",form:"Tablet lercanidipine 10 mg / enalapril 10 mg",brand:"Zan-Extra 10/10",aemp:4.63,dpmq:23.76,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Olmesartan + HCTZ — Tablet 40/12.5 mg",drug:"Olmesartan with hydrochlorothiazide",form:"Tablet olmesartan 40 mg / hydrochlorothiazide 12.5 mg",brand:"Olmetec Plus / APO-Olmesartan/HCTZ",aemp:4.72,dpmq:18.86,maxQty:30,maxRepeats:5,mpc:23.13},
+{label:"Hydrochlorothiazide + amiloride — Tablet 50/5 mg (Moduretic)",drug:"Hydrochlorothiazide with amiloride",form:"Tablet hydrochlorothiazide 50 mg / amiloride 5 mg",brand:"Moduretic",aemp:4.72,dpmq:23.94,maxQty:100,maxRepeats:1,mpc:25.00},
+{label:"Perindopril + amlodipine — 10/5 mg (Coveram 10/5)",drug:"Perindopril with amlodipine",form:"Tablet perindopril arginine 10 mg / amlodipine 5 mg",brand:"Coveram 10/5 / Reaptan 10/5",aemp:4.90,dpmq:19.06,maxQty:30,maxRepeats:5,mpc:23.33},
+{label:"Valsartan — Tablet 80 mg (Diovan/Dilart)",drug:"Valsartan",form:"Tablet 80 mg",brand:"Diovan / Dilart",aemp:4.98,dpmq:19.14,maxQty:28,maxRepeats:5,mpc:23.41},
+{label:"Indapamide — Tablet 1.5 mg SR (Natrilix SR)",drug:"Indapamide",form:"Tablet indapamide hemihydrate 1.5 mg (sustained release)",brand:"Natrilix SR / Odaplix SR / APO-Indapamide SR",aemp:5.07,dpmq:19.24,maxQty:90,maxRepeats:1,mpc:29.78},
+{label:"Olmesartan + amlodipine — 40/5 mg",drug:"Olmesartan with amlodipine",form:"Tablet olmesartan 40 mg / amlodipine 5 mg",brand:"Sevikar 40/5 / Olmesartan/Amlodipine Sandoz",aemp:5.18,dpmq:24.94,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Olmesartan + HCTZ — Tablet 40/25 mg",drug:"Olmesartan with hydrochlorothiazide",form:"Tablet olmesartan 40 mg / hydrochlorothiazide 25 mg",brand:"Olmetec Plus / APO-Olmesartan/HCTZ",aemp:5.33,dpmq:25.26,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Lercanidipine + enalapril — Tablet 10/20 mg (Zan-Extra)",drug:"Lercanidipine with enalapril",form:"Tablet lercanidipine 10 mg / enalapril 20 mg",brand:"Zan-Extra 10/20",aemp:5.36,dpmq:25.32,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Prazosin — Tablet 2 mg",drug:"Prazosin",form:"Tablet 2 mg (as hydrochloride)",brand:"APO-Prazosin / Minipress",aemp:5.47,dpmq:25.56,maxQty:200,maxRepeats:5,mpc:25.00},
+{label:"Ramipril + felodipine — Tablet 5/5 mg SR (Triasyn)",drug:"Ramipril with felodipine",form:"Tablet ramipril 5 mg / felodipine 5 mg (modified release)",brand:"Triasyn 5.0/5.0",aemp:5.49,dpmq:19.69,maxQty:30,maxRepeats:5,mpc:23.96},
+{label:"Perindopril + amlodipine — 10/10 mg (Coveram 10/10)",drug:"Perindopril with amlodipine",form:"Tablet perindopril arginine 10 mg / amlodipine 10 mg",brand:"Coveram 10/10 / Reaptan 10/10",aemp:5.54,dpmq:25.72,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Telmisartan + amlodipine — Tablet 80/5 mg",drug:"Telmisartan with amlodipine",form:"Tablet 80 mg amlodipine 5 mg",brand:"ARX-Telmisartan/Amlodipine / Viatris",aemp:5.55,dpmq:19.76,maxQty:28,maxRepeats:5,mpc:24.03},
+{label:"Olmesartan + amlodipine — 40/10 mg (Sevikar 40/10)",drug:"Olmesartan with amlodipine",form:"Tablet olmesartan 40 mg / amlodipine 10 mg",brand:"Sevikar 40/10 / Olmesartan/Amlodipine Sandoz",aemp:5.56,dpmq:19.77,maxQty:30,maxRepeats:5,mpc:24.04},
+{label:"Olmesartan + amlodipine + HCTZ — 20/5/12.5 mg (Sevikar HCT)",drug:"Olmesartan with amlodipine and hydrochlorothiazide",form:"Tablet olmesartan 20 mg / amlodipine 5 mg / HCTZ 12.5 mg",brand:"Sevikar HCT 20/5/12.5",aemp:5.57,dpmq:19.78,maxQty:30,maxRepeats:5,mpc:28.05},
+{label:"Olmesartan — Tablet 40 mg (Olmetec)",drug:"Olmesartan",form:"Tablet olmesartan medoxomil 40 mg",brand:"Olmetec / APO-Olmesartan / Olmesartan Sandoz",aemp:5.67,dpmq:26.00,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Moxonidine — Tablet 400 micrograms",drug:"Moxonidine",form:"Tablet 400 micrograms",brand:"Physiotens / APO-Moxonidine / Moxotens",aemp:6.02,dpmq:26.74,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Telmisartan + amlodipine — Tablet 80/10 mg",drug:"Telmisartan with amlodipine",form:"Tablet 80 mg amlodipine 10 mg",brand:"Telmisartan/Amlodipine Viatris",aemp:6.15,dpmq:20.40,maxQty:28,maxRepeats:5,mpc:24.67},
+{label:"Valsartan + HCTZ — Tablet 80/12.5 mg (Co-Diovan)",drug:"Valsartan with hydrochlorothiazide",form:"Tablet valsartan 80 mg / hydrochlorothiazide 12.5 mg",brand:"Co-Diovan 80/12.5 / Dilart HCT",aemp:6.20,dpmq:20.46,maxQty:28,maxRepeats:5,mpc:24.73},
+{label:"Fosinopril — Tablet 20 mg",drug:"Fosinopril",form:"Tablet fosinopril sodium 20 mg",brand:"APO-Fosinopril / Monace 20",aemp:6.24,dpmq:20.50,maxQty:30,maxRepeats:5,mpc:24.77},
+{label:"Valsartan — Tablet 160 mg (Diovan/Dilart)",drug:"Valsartan",form:"Tablet 160 mg",brand:"Diovan / Dilart",aemp:6.39,dpmq:20.66,maxQty:28,maxRepeats:5,mpc:24.93},
+{label:"Felodipine — Tablet 10 mg extended release (Plendil)",drug:"Felodipine",form:"Tablet 10 mg (extended release)",brand:"Plendil ER / Felodur ER / Felodil XR",aemp:6.79,dpmq:21.09,maxQty:30,maxRepeats:5,mpc:28.75},
+{label:"Amlodipine + valsartan — Tablet 5/80 mg",drug:"Amlodipine with valsartan",form:"Tablet amlodipine 5 mg / valsartan 80 mg",brand:"Exforge 5/80 / Amlodipine/Valsartan Novartis",aemp:7.42,dpmq:29.76,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Hydrochlorothiazide — Tablet 25 mg (Dithiazide)",drug:"Hydrochlorothiazide",form:"Tablet 25 mg",brand:"Dithiazide",aemp:7.58,dpmq:30.10,maxQty:200,maxRepeats:1,mpc:25.00},
+{label:"Valsartan + HCTZ — Tablet 160/12.5 mg",drug:"Valsartan with hydrochlorothiazide",form:"Tablet valsartan 160 mg / hydrochlorothiazide 12.5 mg",brand:"Co-Diovan 160/12.5 / Dilart HCT",aemp:7.67,dpmq:22.04,maxQty:28,maxRepeats:5,mpc:25.00},
+{label:"Methyldopa — Tablet 250 mg (Aldomet)",drug:"Methyldopa",form:"Tablet 250 mg (as sesquihydrate)",brand:"Aldomet / Hydopa",aemp:8.18,dpmq:22.59,maxQty:100,maxRepeats:5,mpc:28.58},
+{label:"Valsartan — Tablet 320 mg (Diovan/Dilart)",drug:"Valsartan",form:"Tablet 320 mg",brand:"Diovan / Dilart",aemp:8.19,dpmq:31.42,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Olmesartan + amlodipine + HCTZ — 40/5/12.5 mg",drug:"Olmesartan with amlodipine and hydrochlorothiazide",form:"Tablet olmesartan 40 mg / amlodipine 5 mg / HCTZ 12.5 mg",brand:"Sevikar HCT / Olamlo HCT 40/5/12.5",aemp:8.21,dpmq:22.62,maxQty:30,maxRepeats:5,mpc:25.00},
+{label:"Trandolapril — Capsule 4 mg",drug:"Trandolapril",form:"Capsule 4 mg",brand:"Gopten / Tranalpha / Dolapril 4",aemp:8.36,dpmq:22.78,maxQty:28,maxRepeats:5,mpc:25.00},
+{label:"Olmesartan + amlodipine + HCTZ — 40/10/12.5 mg (Sevikar HCT)",drug:"Olmesartan with amlodipine and hydrochlorothiazide",form:"Tablet olmesartan 40 mg / amlodipine 10 mg / HCTZ 12.5 mg",brand:"Sevikar HCT 40/10/12.5 / Olamlo HCT",aemp:8.59,dpmq:23.03,maxQty:30,maxRepeats:5,mpc:29.26},
+{label:"Valsartan + HCTZ — Tablet 160/25 mg",drug:"Valsartan with hydrochlorothiazide",form:"Tablet valsartan 160 mg / hydrochlorothiazide 25 mg",brand:"Co-Diovan 160/25 / Dilart HCT",aemp:8.70,dpmq:32.50,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Amlodipine + valsartan — Tablet 5/160 mg (Exforge)",drug:"Amlodipine with valsartan",form:"Tablet amlodipine 5 mg / valsartan 160 mg",brand:"Exforge 5/160",aemp:9.31,dpmq:33.82,maxQty:56,maxRepeats:5,mpc:41.00},
+{label:"Valsartan + HCTZ — Tablet 320/12.5 mg",drug:"Valsartan with hydrochlorothiazide",form:"Tablet valsartan 320 mg / hydrochlorothiazide 12.5 mg",brand:"Co-Diovan 320/12.5 / Dilart HCT",aemp:9.55,dpmq:24.06,maxQty:28,maxRepeats:5,mpc:25.00},
+{label:"Olmesartan + amlodipine + HCTZ — 40/5/25 mg",drug:"Olmesartan with amlodipine and hydrochlorothiazide",form:"Tablet olmesartan 40 mg / amlodipine 5 mg / HCTZ 25 mg",brand:"Olamlo HCT / APO-Olmesartan/Amlodipine/HCTZ",aemp:9.66,dpmq:24.18,maxQty:30,maxRepeats:5,mpc:25.00},
+{label:"Trandolapril + verapamil — Tablet 2/180 mg SR (Tarka)",drug:"Trandolapril with verapamil",form:"Tablet trandolapril 2 mg / verapamil 180 mg (sustained release)",brand:"Tarka 2/180",aemp:9.69,dpmq:24.21,maxQty:28,maxRepeats:5,mpc:25.00},
+{label:"Amlodipine + valsartan — Tablet 10/160 mg (Exforge)",drug:"Amlodipine with valsartan",form:"Tablet amlodipine 10 mg / valsartan 160 mg",brand:"Exforge 10/160",aemp:9.80,dpmq:34.88,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Prazosin — Tablet 5 mg",drug:"Prazosin",form:"Tablet 5 mg (as hydrochloride)",brand:"APO-Prazosin / Minipress",aemp:9.82,dpmq:24.35,maxQty:100,maxRepeats:5,mpc:25.00},
+{label:"Olmesartan + amlodipine + HCTZ — 40/10/25 mg",drug:"Olmesartan with amlodipine and hydrochlorothiazide",form:"Tablet olmesartan 40 mg / amlodipine 10 mg / HCTZ 25 mg",brand:"Olamlo HCT 40/10/25",aemp:10.02,dpmq:35.34,maxQty:60,maxRepeats:5,mpc:25.00},
+{label:"Valsartan + HCTZ — Tablet 320/25 mg",drug:"Valsartan with hydrochlorothiazide",form:"Tablet valsartan 320 mg / hydrochlorothiazide 25 mg",brand:"Co-Diovan 320/25 / Dilart HCT",aemp:10.57,dpmq:36.52,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Amlodipine + valsartan + HCTZ — 5/160/12.5 mg",drug:"Amlodipine with valsartan and hydrochlorothiazide",form:"Tablet amlodipine 5 mg / valsartan 160 mg / HCTZ 12.5 mg",brand:"Exforge HCT / Amlodipine/Valsartan/HCT Novartis",aemp:10.72,dpmq:36.86,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Eprosartan — Tablet 600 mg (Teveten)",drug:"Eprosartan",form:"Tablet 600 mg (as mesilate)",brand:"Teveten",aemp:10.84,dpmq:42.36,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Amlodipine + valsartan + HCTZ — 10/160/12.5 mg (Exforge HCT)",drug:"Amlodipine with valsartan and hydrochlorothiazide",form:"Tablet amlodipine 10 mg / valsartan 160 mg / HCTZ 12.5 mg",brand:"Exforge HCT 10/160/12.5",aemp:11.21,dpmq:25.84,maxQty:28,maxRepeats:5,mpc:33.00},
+{label:"Clonidine — Tablet 100 micrograms (Catapres)",drug:"Clonidine",form:"Tablet clonidine hydrochloride 100 micrograms",brand:"Catapres 100 / APO-Clonidine / Clonidine Lupin",aemp:11.47,dpmq:38.46,maxQty:200,maxRepeats:5,mpc:25.00},
+{label:"Amlodipine + valsartan — Tablet 5/320 mg (Exforge)",drug:"Amlodipine with valsartan",form:"Tablet amlodipine 5 mg / valsartan 320 mg",brand:"Exforge 5/320",aemp:11.72,dpmq:26.39,maxQty:28,maxRepeats:5,mpc:33.00},
+{label:"Eprosartan + HCTZ — Tablet 600/12.5 mg (Teveten Plus)",drug:"Eprosartan with hydrochlorothiazide",form:"Tablet eprosartan 600 mg / hydrochlorothiazide 12.5 mg",brand:"Teveten Plus 600/12.5",aemp:11.90,dpmq:39.38,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Amlodipine + valsartan — Tablet 10/320 mg (Exforge)",drug:"Amlodipine with valsartan",form:"Tablet amlodipine 10 mg / valsartan 320 mg",brand:"Exforge 10/320",aemp:11.91,dpmq:26.60,maxQty:28,maxRepeats:5,mpc:33.00},
+{label:"Amlodipine + valsartan + HCTZ — 5/160/25 mg",drug:"Amlodipine with valsartan and hydrochlorothiazide",form:"Tablet amlodipine 5 mg / valsartan 160 mg / HCTZ 25 mg",brand:"Exforge HCT / Amlodipine/Valsartan/HCT Novartis",aemp:12.13,dpmq:39.88,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Amlodipine + valsartan + HCTZ — 10/160/25 mg",drug:"Amlodipine with valsartan and hydrochlorothiazide",form:"Tablet amlodipine 10 mg / valsartan 160 mg / HCTZ 25 mg",brand:"Amlodipine/Valsartan/HCT Novartis",aemp:12.62,dpmq:40.94,maxQty:56,maxRepeats:5,mpc:25.00},
+{label:"Amlodipine + valsartan + HCTZ — 10/320/25 mg (Exforge HCT)",drug:"Amlodipine with valsartan and hydrochlorothiazide",form:"Tablet amlodipine 10 mg / valsartan 320 mg / HCTZ 25 mg",brand:"Exforge HCT 10/320/25",aemp:14.73,dpmq:29.63,maxQty:28,maxRepeats:5,mpc:33.00},
+{label:"Trandolapril + verapamil — Tablet 4/240 mg SR (Tarka)",drug:"Trandolapril with verapamil",form:"Tablet trandolapril 4 mg / verapamil 240 mg (sustained release)",brand:"Tarka 4/240",aemp:15.34,dpmq:30.28,maxQty:28,maxRepeats:5,mpc:25.00},
+{label:"Clonidine — Tablet 150 micrograms (Catapres 150)",drug:"Clonidine",form:"Tablet clonidine hydrochloride 150 micrograms",brand:"Catapres",aemp:17.21,dpmq:32.29,maxQty:100,maxRepeats:5,mpc:25.00}
+];
+
+// Build searchable text for each item
+PBS.forEach(m => {
+  m._search = (m.label + ' ' + m.drug + ' ' + m.form + ' ' + m.brand).toLowerCase();
+});
+
+let pt = 'general', di = 60, ddIdx = -1;
+// Safety Net dispense thresholds: 0-10 = kicks in after N dispenses; 11 = not reached this year
+// Default: general = 11 (not reached), concession = 2
+let snGeneral = 11, snConcession = 2;
+const sel = new Map();
+let filtered = [];
+
+function snLabel(v) {
+  return v >= 11 ? 'Not reached' : (v === 0 ? 'From dispense 1' : 'After ' + v);
+}
+
+function updateSN() {
+  snGeneral = parseInt(document.getElementById('sn-general').value);
+  snConcession = parseInt(document.getElementById('sn-concession').value);
+  document.getElementById('sn-general-val').textContent = snLabel(snGeneral);
+  document.getElementById('sn-concession-val').textContent = snLabel(snConcession);
+  const note = document.getElementById('sn-note');
+  const snVal = pt === 'general' ? snGeneral : snConcession;
+  if (snVal >= 11) {
+    note.textContent = 'Safety Net not reached this year — standard co-payments apply to all dispenses. General threshold ~$1,757; concession ~$348 (verify at pbs.gov.au).';
+  } else if (snVal === 0) {
+    note.textContent = 'Safety Net applies from the very first dispense — patient pays $0 for all scripts.';
+  } else {
+    note.textContent = `Patient pays standard co-payment for the first ${snVal} dispense(s) per medicine, then $0 for the remainder of the year.`;
+  }
+  recalc();
+}
+
+function updateGpCopay() {
+  const val = parseInt(document.getElementById('gp-copay').value) || 0;
+  document.getElementById('gp-copay-val').textContent = '$' + val + ' / visit';
+  const note = document.getElementById('gp-copay-note');
+  if (val === 0) note.textContent = 'Fully bulk-billed. Slide right to model a patient gap payment.';
+  else if (val <= 20) note.textContent = 'Low gap payment — consistent with partial bulk-billing.';
+  else if (val <= 60) note.textContent = 'Typical non-bulk-billed standard consult gap (estimate; verify locally).';
+  else note.textContent = 'High gap payment — long/complex consultation or specialist-level billing.';
+  recalc();
+}
+
+function setPT(t, btn) {
+  pt = t;
+  document.querySelectorAll('.tog').forEach(b => {
+    if (b.textContent.includes('General') || b.textContent.includes('Concession')) b.classList.remove('on');
+  });
+  btn.classList.add('on');
+  updateSN();
+}
+
+// Default dispenses per script by dispensing interval
+const DPS_DEFAULTS = {30: 5, 60: 5, 90: 4, 180: 2};
+
+function setDI(d, btn) {
+  di = d;
+  document.querySelectorAll('.tog').forEach(b => {
+    const t = b.textContent.trim();
+    if (t.startsWith('30-day') || t.startsWith('60-day') || t.startsWith('90-day') || t.startsWith('180-day')) b.classList.remove('on');
+  });
+  btn.classList.add('on');
+  document.getElementById('dps').value = DPS_DEFAULTS[d] || 5;
+  updateVisitCounts();
+}
+
+function onDpsChange() {
+  updateVisitCounts();
+}
+
+function updateVisitCounts() {
+  const dps = parseInt(document.getElementById('dps').value) || 1;
+  // Each dispensing event covers 'di' days; dispenses per year = 365 / di
+  const pharmTrips = Math.ceil(365 / di);
+  // Days of medicine per script = di * dps; GP visits per year = 365 / (di * dps)
+  const daysPerScript = di * dps;
+  const gpVisits = Math.ceil(365 / daysPerScript);
+
+  document.getElementById('ph-v').value = pharmTrips;
+  document.getElementById('gp-v').value = gpVisits;
+
+  document.getElementById('disp-note').textContent =
+    `${di}-day packs · ${dps} dispenses/script · ${daysPerScript} days medicine per script · ${pharmTrips} pharmacy trips/yr · ${gpVisits} GP visits/yr`;
+
+  document.getElementById('visit-calc-note').textContent =
+    `Pharmacy trips: ⌈365 ÷ ${di}⌉ = ${pharmTrips}/yr.  GP visits: ⌈365 ÷ (${di} × ${dps})⌉ = ${gpVisits}/yr (one new script needed per ${daysPerScript} days).`;
+
+  recalc();
+}
+
+function onSearch(q) {
+  const dd = document.getElementById('dropdown');
+  q = (q || '').trim().toLowerCase();
+  if (!q || q.length < 1) { dd.classList.remove('open'); return; }
+  filtered = PBS.filter(m => !sel.has(m.label) && m._search.includes(q)).slice(0, 14);
+  if (!filtered.length) { dd.classList.remove('open'); return; }
+  ddIdx = -1;
+  dd.innerHTML = filtered.map((m, i) =>
+    `<div class="dd-item" data-i="${i}" onmousedown="event.preventDefault(); addMed(${i})">
+      <div class="dd-drug">${highlight(m.drug, q)}</div>
+      <div class="dd-detail">${highlight(m.form, q)} &nbsp;·&nbsp; ${highlight(m.brand, q)}</div>
+      <div class="dd-price">AEMP $${m.aemp.toFixed(2)}/pack &nbsp;·&nbsp; pack qty ${m.maxQty}</div>
+    </div>`
+  ).join('');
+  dd.classList.add('open');
+}
+
+function highlight(str, q) {
+  const i = str.toLowerCase().indexOf(q);
+  if (i < 0) return str;
+  return str.slice(0,i) + '<strong>' + str.slice(i, i+q.length) + '</strong>' + str.slice(i+q.length);
+}
+
+function onKey(e) {
+  const dd = document.getElementById('dropdown');
+  const items = dd.querySelectorAll('.dd-item');
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    ddIdx = Math.min(ddIdx + 1, items.length - 1);
+    items.forEach((x, i) => x.classList.toggle('active', i === ddIdx));
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    ddIdx = Math.max(ddIdx - 1, 0);
+    items.forEach((x, i) => x.classList.toggle('active', i === ddIdx));
+  } else if (e.key === 'Enter' && ddIdx >= 0) {
+    e.preventDefault();
+    addMed(ddIdx);
+  } else if (e.key === 'Escape') {
+    dd.classList.remove('open');
+  }
+}
+
+function clearSearch() {
+  document.getElementById('drug-search').value = '';
+  document.getElementById('dropdown').classList.remove('open');
+}
+
+function addMed(i) {
+  const m = filtered[i];
+  if (!m || sel.has(m.label)) return;
+  sel.set(m.label, m);
+  clearSearch();
+  renderMeds();
+  recalc();
+}
+
+function removeMed(idx) {
+  const keys = [...sel.keys()];
+  if (keys[idx] !== undefined) sel.delete(keys[idx]);
+  renderMeds();
+  recalc();
+}
+
+function renderMeds() {
+  const c = document.getElementById('med-list');
+  if (!sel.size) {
+    c.innerHTML = '<div class="empty-msg">No medicines added yet — search above to add one</div>';
+    return;
+  }
+  c.innerHTML = [...sel.values()].map((m, idx) => `
+    <div class="med-pill">
+      <div class="pill-info">
+        <div class="pill-name">${m.drug}</div>
+        <div class="pill-form">${m.form}</div>
+        <div class="pill-aemp">AEMP $${m.aemp.toFixed(2)}/pack &nbsp;·&nbsp; DPMQ $${m.dpmq.toFixed(2)}</div>
+      </div>
+      <button class="remove-btn" onclick="removeMed(${idx})" title="Remove">×</button>
+    </div>`).join('');
+}
+
+function $(id) { return document.getElementById(id); }
+function v(id) { return parseFloat($(id).value) || 0; }
+function iv(id) { return parseInt($(id).value) || 0; }
+function fmt(n) { return n > 0 ? '$' + Math.round(n).toLocaleString() : '—'; }
+
+function recalc() {
+  const meds = [...sel.values()];
+  const copay = pt === 'general' ? 30.00 : 7.30;
+  const dps = iv('dps') || 6;
+  const gpV = iv('gp-v');
+  const phV = iv('ph-v');
+  const abpmV = iv('abpm-v');
+  const trvlPharm = v('travel-pharm');
+  const trvlGp = v('travel-gp');
+  const tHrsPharm = v('t-hrs-pharm');
+  const tHrsGp = v('t-hrs-gp');
+  const wage = v('wage');
+  const bpmon = v('bpm');
+
+  const DISP_FEE = 7.74, ADMIN = 4.28, WS = 0.093;
+  // snThreshold: total dispenses (across ALL medicines) at which Safety Net kicks in.
+  // 11 = not reached. The PBS Safety Net is patient-level, not per-medicine.
+  const snThreshold = pt === 'general' ? snGeneral : snConcession;
+  const totalDispensesPerYear = meds.length * dps;
+  // How many of the year's total dispenses fall before the Safety Net threshold?
+  const paidDispensesTotal = snThreshold >= 11 ? totalDispensesPerYear : Math.min(snThreshold, totalDispensesPerYear);
+  const freeDispensesTotal = totalDispensesPerYear - paidDispensesTotal;
+  // Fraction of the year's dispenses that are at full co-pay vs free
+  const paidFraction = totalDispensesPerYear > 0 ? paidDispensesTotal / totalDispensesPerYear : 1;
+
+  let medGovt = 0, medPat = 0, rows = [];
+
+  meds.forEach(m => {
+    const ws = m.aemp * WS;
+    const medPerPack = m.aemp + ws;
+    const svcPerDisp = DISP_FEE + ADMIN;
+    const totalPerDisp = medPerPack + svcPerDisp;
+    const patAtCopay = Math.min(copay, totalPerDisp);
+    const annTotal = totalPerDisp * dps;
+    // Patient pays co-pay only for their proportional share of paid dispenses
+    const annPat = patAtCopay * dps * paidFraction;
+    const annGovt = annTotal - annPat;
+    medGovt += annGovt; medPat += annPat;
+    const snNote = snThreshold >= 11
+      ? ''
+      : ` · SN after ${snThreshold} total dispenses: ${paidDispensesTotal} paid, ${freeDispensesTotal} free across all medicines`;
+    rows.push({
+      lbl: m.drug + ' (' + m.form.replace('Tablet ','Tab ').replace('Capsule ','Cap ').substring(0,44) + ')',
+      total: annTotal, govt: annGovt, pat: annPat,
+      note: `AEMP $${m.aemp.toFixed(2)} · ${dps} dispenses/yr${snNote}`
+    });
+  });
+
+  const gpCopayPerVisit = parseInt(document.getElementById('gp-copay').value) || 0;
+  const gpMbs = 40.60;
+  // GP total = MBS rebate + patient gap per visit
+  const gpTotal = gpV * (gpMbs + gpCopayPerVisit);
+  const gpGovt = gpV * gpMbs;
+  const gpPat = gpV * gpCopayPerVisit;
+  const abpmTotal = abpmV * 9.0;
+  const trvlPharmTotal = trvlPharm * phV;
+  const trvlGpTotal = trvlGp * gpV;
+  const trvlTotal = trvlPharmTotal + trvlGpTotal;
+  const timePharmTotal = tHrsPharm * phV * wage;
+  const timeGpTotal = tHrsGp * gpV * wage;
+  const timeTotal = timePharmTotal + timeGpTotal;
+
+  // If no medicines selected, zero all costs
+  const hasMeds = meds.length > 0;
+  const totGovt = hasMeds ? (medGovt + gpGovt + abpmTotal) : 0;
+  const totPat = hasMeds ? (medPat + gpPat + trvlTotal + timeTotal + bpmon) : 0;
+  const tot = totGovt + totPat;
+  const gPct = tot > 0 ? Math.round(totGovt / tot * 100) : 0;
+  const pPct = 100 - gPct;
+
+  $('metrics').innerHTML = `
+    <div class="met highlight"><div class="met-label">Total annual cost</div><div class="met-value">${fmt(tot).replace('$','$')}</div><div class="met-sub">all payers</div></div>
+    <div class="met"><div class="met-label">Government / PBS-MBS</div><div class="met-value">${fmt(totGovt)}</div><div class="met-sub">${gPct}% of total</div></div>
+    <div class="met"><div class="met-label">Patient out-of-pocket</div><div class="met-value">${fmt(totPat)}</div><div class="met-sub">${pPct}% of total</div></div>
+    <div class="met"><div class="met-label">Dispenses / year</div><div class="met-value">${meds.length * dps}</div><div class="met-sub">${meds.length} med(s) × ${dps}</div></div>`;
+
+  $('pbar').innerHTML =
+    `<div class="bar-seg" style="width:${gPct}%;background:#1a4a8a;${gPct===100?'border-radius:7px;':gPct===0?'width:0;':'border-radius:7px 0 0 7px;'}"></div>` +
+    `<div class="bar-seg" style="width:${pPct}%;background:#b84a1a;${pPct===100?'border-radius:7px;':pPct===0?'width:0;':'border-radius:0 7px 7px 0;'}"></div>`;
+
+  $('pleg').innerHTML =
+    `<span><span class="leg-dot" style="background:#1a4a8a;"></span>Government/PBS-MBS ${fmt(totGovt)} (${gPct}%)</span>` +
+    `<span><span class="leg-dot" style="background:#b84a1a;"></span>Patient out-of-pocket ${fmt(totPat)} (${pPct}%)</span>`;
+
+  const allRows = [
+    ...rows,
+    { lbl: `GP consultations (${gpV} visits)`, total: gpTotal, govt: gpGovt, pat: gpPat, note: `MBS rebate ~$40.60 + $${gpCopayPerVisit} patient gap/visit` },
+    { lbl: `Ambulatory BP monitoring (${abpmV})`, total: abpmTotal, govt: abpmTotal, pat: 0, note: 'MBS item 11607 ~$9.00/test' },
+    { lbl: `Travel to pharmacy (${phV} trips)`, total: trvlPharmTotal, govt: 0, pat: trvlPharmTotal, note: `$${trvlPharm}/trip × ${phV} trips` },
+    { lbl: `Travel to GP (${gpV} visits)`, total: trvlGpTotal, govt: 0, pat: trvlGpTotal, note: `$${trvlGp}/visit × ${gpV} visits` },
+    { lbl: 'Time cost — pharmacy trips', total: timePharmTotal, govt: 0, pat: timePharmTotal, note: `${tHrsPharm}h × ${phV} trips × $${wage}/hr` },
+    { lbl: 'Time cost — GP visits', total: timeGpTotal, govt: 0, pat: timeGpTotal, note: `${tHrsGp}h × ${gpV} visits × $${wage}/hr` },
+    { lbl: 'Home BP monitor (annualised)', total: bpmon, govt: 0, pat: bpmon, note: 'e.g. $100 device ÷ 10 years' },
+  ];
+
+  const hasData = tot > 0;
+  $('tbody').innerHTML = hasData
+    ? allRows.map(r =>
+        `<tr>
+          <td>${r.lbl}</td>
+          <td class="money">${r.total > 0 ? '$' + Math.round(r.total).toLocaleString() : '—'}</td>
+          <td class="money">${r.govt > 0 ? '$' + Math.round(r.govt).toLocaleString() : '—'}</td>
+          <td class="money">${r.pat > 0 ? '$' + Math.round(r.pat).toLocaleString() : '—'}</td>
+          <td class="note-cell">${r.note}</td>
+        </tr>`).join('') +
+        `<tr class="total-row">
+          <td>Total</td>
+          <td>$${Math.round(tot).toLocaleString()}</td>
+          <td>$${Math.round(totGovt).toLocaleString()}</td>
+          <td>$${Math.round(totPat).toLocaleString()}</td>
+          <td></td>
+        </tr>`
+    : '<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:1.5rem;font-style:italic;">Add medicines and adjust parameters to see breakdown</td></tr>';
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', e => {
+  if (!e.target.closest('.search-wrap')) {
+    document.getElementById('dropdown').classList.remove('open');
+  }
+});
+
+// Init — setDI -> updateVisitCounts -> recalc; updateSN sets initial note
+setDI(60, document.querySelectorAll('.tog')[2]);
+updateSN();
+</script>
+</body>
+</html>
